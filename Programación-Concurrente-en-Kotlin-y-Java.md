@@ -9,8 +9,7 @@ Java utiliza un modelo basado en hilos (threads) para la programación concurren
 En Java, los hilos pueden ser creados extendiendo la clase Thread o implementando la interfaz Runnable.
 **Ejemplo:**
 
-`
-// Extending the Thread class
+`// Extending the Thread class
 public class ThreadExample extends Thread {
     public void run() {
         System.out.println("Thread is running");
@@ -38,8 +37,7 @@ public class RunnableExample implements Runnable {
 **API de Concurrencia en Java**
 Java también proporciona un conjunto robusto de utilidades para manejar la concurrencia a través del paquete java.util.concurrent. Esto incluye clases como ExecutorService, Future, Callable, y más.
 **Ejemplo con ExecutorService:**
-`
-import java.util.concurrent.*;
+`import java.util.concurrent.*;
 
 public class ExecutorServiceExample {
     public static void main(String[] args) {
@@ -60,8 +58,7 @@ Kotlin introduce corutinas como su modelo principal para la programación concur
 Creación y Gestión de Corutinas en Kotlin
 Las corutinas en Kotlin se manejan a través de la biblioteca kotlinx.coroutines, que proporciona funciones como launch, async, y runBlocking.
 **Ejemplo:**
-`
-import kotlinx.coroutines.*
+`import kotlinx.coroutines.*
 
 fun main() = runBlocking {
     launch {
@@ -72,8 +69,7 @@ fun main() = runBlocking {
 **Estructuras de Alto Nivel en Kotlin**
 Kotlin ofrece varias estructuras de alto nivel para manejar concurrencia, como Channels para comunicación y Deferred para resultados diferidos.
 **Ejemplo con Channels:**
-`
-import kotlinx.coroutines.*
+`import kotlinx.coroutines.*
 import kotlinx.coroutines.channels.Channel
 
 fun main() = runBlocking {
@@ -97,8 +93,7 @@ Kotlin simplifica la concurrencia con corutinas, proporcionando una sintaxis má
 La comunicación entre hilos en Java se maneja utilizando constructos como synchronized, wait(), notify(), y notifyAll(). También se pueden utilizar clases del paquete java.util.concurrent para una comunicación más estructurada.
 
 **Ejemplo con wait() y notify():**
-`
-public class WaitNotifyExample {
+`public class WaitNotifyExample {
     private static final Object lock = new Object();
 
     public static void main(String[] args) {
@@ -130,8 +125,7 @@ public class WaitNotifyExample {
 Kotlin facilita la comunicación entre corutinas usando Channels, que permiten el envío y recepción de mensajes de manera segura y eficiente.
 
 **Ejemplo con Channel:**
-`
-import kotlinx.coroutines.*
+`import kotlinx.coroutines.*
 import kotlinx.coroutines.channels.Channel
 
 fun main() = runBlocking {
@@ -149,8 +143,7 @@ fun main() = runBlocking {
 Para evitar condiciones de carrera, Java utiliza el bloque synchronized y la palabra clave volatile.
 
 Ejemplo:
-`
-public class Counter {
+`public class Counter {
     private volatile int count = 0;
 
     public synchronized void increment() {
@@ -166,8 +159,7 @@ public class Counter {
 Kotlin utiliza corutinas con contextos de sincronización como Mutex.
 
 Ejemplo:
-`
-import kotlinx.coroutines.sync.Mutex
+`import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 class SafeCounter {

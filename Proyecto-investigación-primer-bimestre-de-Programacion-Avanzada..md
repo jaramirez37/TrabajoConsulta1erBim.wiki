@@ -1,11 +1,10 @@
-1. Introducción
+## 1. Introducción
 La programación concurrente permite ejecutar múltiples tareas al mismo tiempo, lo que es crucial para mejorar el rendimiento y la capacidad de respuesta de las aplicaciones. Tanto Java como Kotlin ofrecen diferentes modelos para manejar la concurrencia, lo cual será explorado en este proyecto.
 
-2. Modelos de Programación Concurrente en Kotlin y Java
-Java:
+## 2. Modelos de Programación Concurrente en Kotlin y Java
 
-java
-Copy code
+**Java:**
+
 public class ThreadExample extends Thread {
     public void run() {
         System.out.println("Thread is running");
@@ -16,10 +15,9 @@ public class ThreadExample extends Thread {
         t1.start();
     }
 }
-Kotlin:
 
-kotlin
-Copy code
+**Kotlin:**
+
 import kotlinx.coroutines.*
 
 fun main() = runBlocking {
@@ -27,11 +25,11 @@ fun main() = runBlocking {
         println("Coroutine is running")
     }
 }
-3. Comunicación y Colaboración entre Tareas Concurrentes
-Java:
 
-java
-Copy code
+## 3. Comunicación y Colaboración entre Tareas Concurrentes
+
+**Java:**
+
 public class SynchronizedExample {
     private int count = 0;
 
@@ -50,10 +48,9 @@ public class SynchronizedExample {
         System.out.println(example.count);
     }
 }
-Kotlin:
 
-kotlin
-Copy code
+**Kotlin:**
+
 import kotlinx.coroutines.*
 import kotlinx.coroutines.channels.Channel
 
@@ -65,12 +62,11 @@ fun main() = runBlocking {
     }
     for (y in channel) println(y)
 }
-4. Manejo de Problemas Comunes en Programación Concurrente
-Condiciones de Carrera:
-Java:
 
-java
-Copy code
+## 4. Manejo de Problemas Comunes en Programación Concurrente
+**Condiciones de Carrera:**
+**Java:**
+
 public class Counter {
     private int count = 0;
     
@@ -82,10 +78,9 @@ public class Counter {
         return count;
     }
 }
-Kotlin:
 
-kotlin
-Copy code
+**Kotlin:**
+
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 

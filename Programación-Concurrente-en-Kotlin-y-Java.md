@@ -9,6 +9,8 @@ Java utiliza un modelo basado en hilos (threads) para la programación concurren
 En Java, los hilos pueden ser creados extendiendo la clase Thread o implementando la interfaz Runnable.
 
 **Ejemplo:**
+
+
 ![image](https://github.com/jaramirez37/TrabajoConsulta1erBim/assets/73543524/a4202e08-f0b4-4169-8674-0005390c06ef)
 
 **API de Concurrencia en Java**

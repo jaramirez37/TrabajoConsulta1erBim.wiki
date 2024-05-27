@@ -9,33 +9,7 @@ Java utiliza un modelo basado en hilos (threads) para la programación concurren
 En Java, los hilos pueden ser creados extendiendo la clase Thread o implementando la interfaz Runnable.
 
 **Ejemplo:**
-
-
-`// Extending the Thread class
-public class ThreadExample extends Thread {
-    public void run() {
-        System.out.println("Thread is running");
-    }
-    
-    public static void main(String args[]) {
-        ThreadExample t1 = new ThreadExample();
-        t1.start();
-    }
-}
-
-// Implementing the Runnable interface
-public class RunnableExample implements Runnable {
-    public void run() {
-        System.out.println("Runnable is running");
-    }
-    
-    public static void main(String args[]) {
-        Thread t1 = new Thread(new RunnableExample());
-        t1.start();
-    }
-}
-`
-
+![image](https://github.com/jaramirez37/TrabajoConsulta1erBim/assets/73543524/a4202e08-f0b4-4169-8674-0005390c06ef)
 
 **API de Concurrencia en Java**
 Java también proporciona un conjunto robusto de utilidades para manejar la concurrencia a través del paquete java.util.concurrent. Esto incluye clases como ExecutorService, Future, Callable, y más.
@@ -43,21 +17,7 @@ Java también proporciona un conjunto robusto de utilidades para manejar la conc
 **Ejemplo con ExecutorService:**
 
 
-`import java.util.concurrent.*;
-
-public class ExecutorServiceExample {
-    public static void main(String[] args) {
-        ExecutorService executor = Executors.newFixedThreadPool(2);
-        
-        Runnable worker = () -> {
-            System.out.println("Task is running");
-        };
-        
-        executor.execute(worker);
-        executor.shutdown();
-    }
-}
-`
+![image](https://github.com/jaramirez37/TrabajoConsulta1erBim/assets/73543524/a37f4b9d-324e-43ea-a378-c906267e9db7)
 
 
 ## Programación Concurrente en Kotlin
@@ -69,14 +29,7 @@ Las corutinas en Kotlin se manejan a través de la biblioteca kotlinx.coroutines
 **Ejemplo:**
 
 
-`import kotlinx.coroutines.*
-
-fun main() = runBlocking {
-    launch {
-        println("Coroutine is running")
-    }
-}
-`
+![image](https://github.com/jaramirez37/TrabajoConsulta1erBim/assets/73543524/847d0161-1009-4104-bb73-12a118be1707)
 
 
 **Estructuras de Alto Nivel en Kotlin**
@@ -85,18 +38,7 @@ Kotlin ofrece varias estructuras de alto nivel para manejar concurrencia, como C
 **Ejemplo con Channels:**
 
 
-`import kotlinx.coroutines.*
-import kotlinx.coroutines.channels.Channel
-
-fun main() = runBlocking {
-    val channel = Channel<Int>()
-    launch {
-        for (x in 1..5) channel.send(x * x)
-        channel.close()
-    }
-    for (y in channel) println(y)
-}
-`
+![image](https://github.com/jaramirez37/TrabajoConsulta1erBim/assets/73543524/d2aa160a-5d96-415e-9817-ad1e49f56ac9)
 
 
 ## Comparación entre Java y Kotlin
@@ -113,34 +55,7 @@ La comunicación entre hilos en Java se maneja utilizando constructos como synch
 **Ejemplo con wait() y notify():**
 
 
-`public class WaitNotifyExample {
-    private static final Object lock = new Object();
-
-    public static void main(String[] args) {
-        Thread t1 = new Thread(() -> {
-            synchronized (lock) {
-                try {
-                    System.out.println("Thread 1 waiting");
-                    lock.wait();
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-                System.out.println("Thread 1 resumed");
-            }
-        });
-
-        Thread t2 = new Thread(() -> {
-            synchronized (lock) {
-                System.out.println("Thread 2 notifying");
-                lock.notify();
-            }
-        });
-
-        t1.start();
-        t2.start();
-    }
-}
-`
+![image](https://github.com/jaramirez37/TrabajoConsulta1erBim/assets/73543524/078187b4-2fee-4c21-87f7-f30e7d575b9b)
 
 
 **En Kotlin**
@@ -149,19 +64,11 @@ Kotlin facilita la comunicación entre corutinas usando Channels, que permiten e
 **Ejemplo con Channel:**
 
 
-`import kotlinx.coroutines.*
-import kotlinx.coroutines.channels.Channel
+![image](https://github.com/jaramirez37/TrabajoConsulta1erBim/assets/73543524/5ab368d4-5cd7-4318-9734-7e57ec72ffd9)
 
-fun main() = runBlocking {
-    val channel = Channel<Int>()
-    launch {
-        for (x in 1..5) channel.send(x * x)
-        channel.close()
-    }
-    for (y in channel) println(y)
-}
-`
+Asi se veria la ejecucion:
 
+![image](https://github.com/jaramirez37/TrabajoConsulta1erBim/assets/73543524/3268ae47-2ea6-4a5b-a7d0-28fd96173da7)
 
 ## Manejo de Problemas Comunes en Programación Concurrente
 # Data Race Condition
@@ -171,18 +78,7 @@ Para evitar condiciones de carrera, Java utiliza el bloque synchronized y la pal
 **Ejemplo:**
 
 
-`public class Counter {
-    private volatile int count = 0;
-
-    public synchronized void increment() {
-        count++;
-    }
-    
-    public int getCount() {
-        return count;
-    }
-}
-`
+![image](https://github.com/jaramirez37/TrabajoConsulta1erBim/assets/73543524/dc353cf1-d60c-4f8a-8287-8af5fb93c673)
 
 
 **Kotlin:**
@@ -191,26 +87,7 @@ Kotlin utiliza corutinas con contextos de sincronización como Mutex.
 **Ejemplo:**
 
 
-`import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
-
-class SafeCounter {
-    private val mutex = Mutex()
-    private var count = 0
-
-    suspend fun increment() {
-        mutex.withLock {
-            count++
-        }
-    }
-
-    suspend fun getCount(): Int {
-        return mutex.withLock {
-            count
-        }
-    }
-}
-`
+![image](https://github.com/jaramirez37/TrabajoConsulta1erBim/assets/73543524/81f87e72-fd69-45ce-b9df-df43402ea81e)
 
 
 # Deadlock
